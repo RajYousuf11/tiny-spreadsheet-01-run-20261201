@@ -11,8 +11,7 @@ const k=v=>typeof v==='number'?0:typeof v==='string'?1:2;
 const bl=(v,o)=>v===null?({number:0,string:'',boolean:false})[typeof o]??false:v;
 const H=(a,b)=>{a=bl(a,b);b=bl(b,a);
   const x=k(a),y=k(b);
-  if(x!==y)return x<y?-1:1;
-  if(x===1)a=a.toLowerCase(),b=b.toLowerCase();
+  if(x!==y)return x<y?-1:1;if(x===1)a=a.toLowerCase(),b=b.toLowerCase();
   return a<b?-1:a>b?1:0;
 };
 const RG=/\d+(?:\.\d+)?|"(?:[^"]|"")*"|\$?[A-Z]\$?\d+|\w+|<>|<=|>=|[-+*/^&=<>%(),:]/g;
@@ -52,9 +51,7 @@ function P(src){
       return['r',c1,r1];
     }
     if(t[0]==='w'){
-      if(op('(')){
-        i++;
-        const a=[];
+      if(op('(')){i++;const a=[];
         if(!op(')')){a.push(ex(1));while(op(',')){i++;a.push(ex(1));}}
         if(!op(')'))throw 0;
         i++;
@@ -88,8 +85,7 @@ function J(text){
     const x=at[r*32+c];
     if(x===undefined)return null;if(!x.ast)return x.v;if(ci.has(x))return C;
     if(x.b){st.slice(st.indexOf(x)).forEach(y=>ci.add(y));return C;}
-    if(x.v!==undefined)return x.v;
-    x.b=1;st.push(x);x.v=e(x.ast);st.pop();x.b=0;
+    if(x.v!==undefined)return x.v;x.b=1;st.push(x);x.v=e(x.ast);st.pop();x.b=0;
     if(ci.has(x))x.v=C;else if(x.v===null)x.v=0;
     return x.v;
   };
@@ -107,9 +103,7 @@ function J(text){
     for(let j=0;j<list.length;j++){const x=list[j];
       if(x===null||E(x)||k(x)!==k(v))continue;
       const o=H(x,v);
-      if(t===0){if(o===0)return j;}
-      else if(o<=0)f=j;
-      else break;
+      if(t===0){if(o===0)return j;}else if(o<=0)f=j;else break;
     }
     return f;
   };
@@ -177,8 +171,7 @@ function J(text){
     return E(n)?n:left?t.slice(0,n):t.slice(-n);
   }
   function z(a,j){
-    const n=Y(e(a[0]));
-    if(E(n))return n;
+    const n=Y(e(a[0]));if(E(n))return n;
     const t=new Date((L(n)-25569)*864e5);
     return[t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate()][j];
   }
@@ -204,8 +197,7 @@ function J(text){
     if(op==='/')return y?G(x/y):D;
     if(op==='^'){
       if(x===0&&y===0)return U;if(x===0&&y<0)return D;
-      const p=x**y;
-      return p!==p?U:G(p);
+      const p=x**y;return p!==p?U:G(p);
     }
     return G(op==='+'?x+y:op==='-'?x-y:x*y);
   }
